@@ -8,6 +8,9 @@ super + v
 super + Return
     st
 
+super + shift + Return
+    cd "$(xcwd)" && st
+
 super + d
     dolphin
 

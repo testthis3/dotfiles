@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Starts (or reuses) the shared gpt-oss-20b server, brings up OpenTodo with
+# docker compose, and keeps running until Ctrl+C.
+#   KEEP_OPENTODO=1 ./start-opentodo   -> leave the OpenTodo containers running on exit
+set -euo pipefail
+# shellcheck source=llm-common.sh
+source "$(dirname "$(readlink -f "$0")")/llm-common.sh"
+
+COMPOSE_DIR="${COMPOSE_DIR:-$HOME/docker/opentodo}"
+DOCKER_HOST_IP="${DOCKER_HOST_IP:-172.20.0.1}"
+KEEP_OPENTODO="${KEEP_OPENTODO:-0}"
+
+_done=0
+cleanup() {
+  (( _done )) && return; _done=1
+  if [[ "$KEEP_OPENTODO" != "1" ]]; then
+    echo "Stopping OpenTodo ..."
+    (cd "$COMPOSE_DIR" && docker compose stop) || true
+  fi
+  llm_release
+}
+trap cleanup EXIT
+trap 'exit 130' INT TERM
+
+if [[ ! -d "$COMPOSE_DIR" ]]; then
+  echo "Compose directory not found: $COMPOSE_DIR" >&2
+  exit 1
+fi
+
+llm_acquire
+(cd "$COMPOSE_DIR" && docker compose up -d)
+
+cat <<MSG
+
+OpenTodo is up. In Settings -> AI -> Assistant use:
+  Base URL: http://$DOCKER_HOST_IP:$PORT/v1
+  Model:    $ALIAS
+  API key:  (any placeholder, e.g. "none"; the server does not check it)
+
+Press Ctrl+C to stop.
+MSG
+
+while true; do sleep 3600 & wait $!; done
