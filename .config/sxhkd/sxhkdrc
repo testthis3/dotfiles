@@ -1,66 +1,119 @@
+# ==========================================
+# APPLICATIONS
+# ==========================================
+
+# Web browser
 super + shift + w
     chromium
-    #firefox
+    # firefox
 
-super + v
-    st -e vim
-
+# Terminal
 super + Return
     st
 
+# Terminal in current directory
 super + shift + Return
     cd "$(xcwd)" && st
 
-super + d
-    dolphin
+# Text editor
+super + v
+    st -e vim
 
+# File manager
+super + y
+    st -e bash -ic 'y'
+
+# Music client
 super + r
     st -e rmpc
 
+# Application launcher
 super + o
     rofi -show drun
 
+
+# ==========================================
+# FILES & MEDIA
+# ==========================================
+
+# Open schedule
+super + shift + p
+    nsxiv "$HOME/uni/resources/schedule.jpeg"
+
+# Play clipboard URL with mpv
+super + p
+    mpv "$(xclip -o -selection clipboard)"
+
+
+# ==========================================
+# SCREENSHOT & WALLPAPER
+# ==========================================
+
+# Select screenshot and copy to clipboard
 ctrl + shift + Print
     maim -s | xclip -selection clipboard -t image/png
 
+# Wallpaper selector
 super + f
-    setbg $HOME/Downloads/wallpapers
+    setbg "$HOME/Downloads/wallpapers"
 
-# toggle song state for rmpc
+
+# ==========================================
+# MUSIC CONTROLS
+# ==========================================
+
+# MPD-specific control (rmpc / mpc)
 super + t
     mpc toggle
 
-super + shift + p
-    nsxiv $HOME/uni/resources/schedule.jpeg
+# Global media controls
+XF86AudioPlay
+    playerctl --player=playerctld play-pause
 
-super + y
-    st -e bash -ic y # y: alias for yazi (see ~/.bashrc)
+XF86AudioPrev
+    playerctl --player=playerctld previous
 
-super + shift + y
-    st -e bash -ic y ~/uni/S1 
+XF86AudioNext
+    playerctl --player=playerctld next
+
+# Additional stop shortcut
+super + XF86AudioPlay
+    playerctl --player=playerctld stop
+
+# ==========================================
+# VOLUME CONTROLS
+# ==========================================
+
+# Keyboard shortcuts
+super + {equal,minus,BackSpace}
+    volume.sh {up,down,toggle}
+
+# Media keys
+XF86Audio{RaiseVolume,LowerVolume,Mute}
+    volume.sh {up,down,toggle}
 
 
+# ==========================================
+# TIMERS
+# ==========================================
+
+# Create timer
 super + shift + s
     st -e ctimer create
 
+# Toggle timer
 super + s
     st -e ctimer toggle
 
 
-##  Scripts (in $HOME/.local/bin)
+# ==========================================
+# SYSTEM
+# ==========================================
 
-super + p
-    mpv "$(xclip -o -selection clipboard)"
-
+# Mount devices
 super + m
     mount.sh
 
-super + {equal,minus,BackSpace}
-    volume.sh {up,down,toggle}
-
-XF86Audio{RaiseVolume,LowerVolume,Mute}
-    volume.sh {up,down,toggle}
-
+# Exit dwm
 super + q
     exit.sh
-
