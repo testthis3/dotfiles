@@ -1,0 +1,8 @@
+# yazi.toml
+[mgr]
+ratio = [1, 4, 3]       # 1/8 for parent | 4/8 for current | 3/8 for preview
+show_hidden = false     # hidden files/directories
+sort_dir_first = true   # display directories first
+sort_by = "size"        # sort by size
+sort_reverse = true     # show directories/files with bigger size first
+linemode = "size"       # display size associated with the file
