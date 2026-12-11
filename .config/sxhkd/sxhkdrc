@@ -117,3 +117,7 @@ super + m
 # Exit dwm
 super + q
     exit.sh
+
+# Toggle projector mirror
+ctrl + p 
+    toggle-mirror
