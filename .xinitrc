@@ -12,9 +12,10 @@ exec dbus-run-session -- sh -c '
     screentime &
     battery-notifier.sh &
 
-
     setxkbmap -layout us,ara,fr -option "grp:ctrl_space_toggle"
     setxkbmap -option caps:escape
+    xinput set-prop "ELAN0709:00 04F3:30A0 Touchpad" "Synaptics Tap Action" 1 3 0 0 1 3 0
+
 
     dwmblocks &
     exec dwm
